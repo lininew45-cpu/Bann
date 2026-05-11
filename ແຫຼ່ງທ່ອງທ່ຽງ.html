@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ເວັບໄຊ້ຖໍ້າປິວ - ສະບັບປັບປຸງ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Phetsarath+OT&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent-color: #8cc8cc; /* ສີຂຽວ Teal ເປັນສີເນັ້ນ */
+      --footer-bg: #2c3e50; /* ສີພື້ນຫຼັງ Footer */
+    }
+
+    body {
+      font-family: 'Phetsarath OT', sans-serif;
+      background-color: #b5bdc5;
+      margin: 0;
+      padding: 0;
+      color: #a0adb9; /* ສີຕົວໜັງສືຫຼັກ */
+    }
+
+    /* Navbar ແບບໃໝ່ */
+    .navbar {
+      background-color: #f3f3f3 !important; /* ພື້ນຫຼັງສີຂາວ */
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08); /* ເງົາອ່ອນລົງ */
+      border-bottom: 1px solid #eee; /* ເສັ້ນຂອບລຸ່ມບາງໆ */
+    }
+
+    .navbar-brand {
+        font-weight: bold;
+        color: #333333 !important; /* ສີຊື່ເວັບ */
+    }
+    .navbar-brand i {
+        color: var(--accent-color); /* ສີໄອຄອນ */
+    }
+
+    .navbar-light .navbar-nav .nav-link {
+      color: rgba(16, 3, 63, 0.65) !important; /* ສີລິ້ງ Navbar */
+      font-weight: 500; /* ນ້ຳໜັກຕົວອັກສອນ */
+      transition: color 0.3s ease;
+      margin-left: 15px;
+    }
+
+    .navbar-light .navbar-nav .nav-link:hover,
+    .navbar-light .navbar-nav .nav-link.active {
+      color: var(--accent-color) !important; /* ສີລິ້ງເມື່ອ Active ຫຼື Hover */
+    }
+
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      height: 70vh;
+      min-height: 450px;
+      background: url('todo/8l.jpg') no-repeat center center;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6));
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 30px;
+      max-width: 850px;
+    }
+
+    .hero-title {
+        font-size: 3.2rem;
+        font-weight: 700;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+        margin-bottom: 1.2rem;
+    }
+    
+    /* --- CSS ສໍາລັບສີເລື່ອນໃນ Hero Title (ສະບັບຫຼາຍສີ) --- */
+    .hero-title-animated-gradient {
+      background: linear-gradient(
+        90deg, /* ທິດທາງຂອງ Gradient */
+        #FF6347, /* ສີແດງໝາກເລັ່ນ (Tomato Red) */
+        #FFA500, /* ສີສົ້ມ (Orange) */
+        #FFD700, /* ສີຄຳ (Gold) */
+        #5dda0a, /* ສີຂຽວເດີມຂອງທ່ານ */
+        var(--accent-color), /* ສີ Teal ຈາກຕົວປ່ຽນຂອງທ່ານ (#8cc8cc) */
+        #007bff, /* ສີຟ້າແຈ້ງ (Bright Blue) */
+        #9400D3, /* ສີມ່ວງເຂັ້ມ (Dark Violet) */
+        #FF6347  /* ເອົາສີທຳອິດມາໃສ່ທ້າຍເພື່ອໃຫ້ການເລື່ອນຕໍ່ເນື່ອງແບບບໍ່ສະດຸດ */
+      );
+      background-size: 700% auto; /* ເພີ່ມຂະໜາດພື້ນຫຼັງໃຫ້ກວ້າງພໍກັບຈຳນວນສີ (7 ສີ = 700%) */
+      
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none !important;
+
+      animation: gradient-scroll-hero 18s linear infinite; /* ປັບໄລຍະເວລາ animation ໃຫ້ເໝາະສົມກັບຈຳນວນສີ */
+    }
+
+    @keyframes gradient-scroll-hero {
+      0% {
+        background-position: 0% center;
+      }
+      100% {
+        background-position: -700% center; /* ປັບໃຫ້ກົງກັບ background-size */
+      }
+    }
+    /* --- ສິ້ນສຸດ CSS ສໍາລັບສີເລື່ອນໃນ Hero Title --- */
+
+    .hero-subtitle {
+        font-size: 1.6rem;
+        font-weight: 300;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+        margin-bottom: 2rem;
+        color: rgba(99, 236, 8, 0.9);
+    }
+
+    /* Event Announcement ແບບປັບປຸງ */
+    .event-announcement {
+        background-color: rgba(219, 216, 13, 0.9);
+        color: #1411e9;
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        display: inline-block;
+        box-shadow: 0 3px 8px rgba(14, 12, 12, 0.15);
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+    .event-announcement i {
+        color: var(--accent-color);
+    }
+
+    /* Buttons in Hero */
+    .hero-buttons .btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 30px;
+        margin: 5px;
+        transition: all 0.3s ease;
+    }
+    .hero-buttons .btn-light {
+        background-color: #211d27;
+        color: var(--accent-color);
+        border: 2px solid #c79797;
+    }
+     .hero-buttons .btn-light:hover {
+        background-color: rgba(138, 236, 9, 0.9);
+        border-color: rgba(158, 80, 231, 0.9);
+     }
+    .hero-buttons .btn-outline-light {
+        border: 2px solid #bddfc3;
+        color: #88e212;
+    }
+    .hero-buttons .btn-outline-light:hover {
+        background-color: #abe018;
+        color: var(--accent-color);
+    }
+
+
+    /* Content Section */
+    .content-section {
+        padding: 80px 0;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #7a5bb6;
+    }
+
+    /* Cards ແບບປັບປຸງ */
+    .card {
+        border: 1px solid #1527c5;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 25px rgba(165, 139, 139, 0.1);
+    }
+
+    .card-img-top {
+        height: 220px;
+        object-fit: cover;
+         width: 100%; /* ເພີ່ມເຕີມເພື່ອໃຫ້ແນ່ໃຈວ່າເຕັມ card */
+    }
+    .card-body {
+        padding: 25px;
+    }
+    .card-title {
+        font-weight: 600;
+        color: #020000;
+        margin-bottom: 15px;
+    }
+    .card-text {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #1c31f1;
+    }
+    .card .btn {
+        background-color: var(--accent-color);
+        border-color: var(--accent-color);
+        color: rgb(249, 255, 246);
+        font-weight: 500;
+        padding: 8px 20px;
+        border-radius: 20px;
+        transition: background-color 0.3s ease;
+    }
+    .card .btn:hover {
+        background-color: #1aa885;
+        border-color: #1aa885;
+    }
+
+
+    /* Footer ແບບໃໝ່ */
+    footer.footer {
+      background-color: var(--footer-bg);
+      color: #0efa35;
+      padding: 60px 20px 30px 20px;
+      border-top: 7px solid var(--accent-color);
+    }
+
+    .footer-block {
+      max-width: 1140px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .footer-about, .footer-links-section, .footer-contact {
+        flex: 1;
+        min-width: 250px;
+    }
+
+    .footer-about h5, .footer-links-section h5, .footer-contact h5 {
+        color: #ffffff;
+        margin-bottom: 25px;
+        font-weight: 600;
+        position: relative;
+        padding-bottom: 10px;
+    }
+    .footer-about h5::after, .footer-links-section h5::after, .footer-contact h5::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background-color: var(--accent-color);
+    }
+
+    /* --- START ແກ້ໄຂ CSS ສໍາລັບ footer-logo --- */
+    img.footer-logo { /* ປ່ຽນ selector ໃຫ້ຖືກຕ້ອງ ແລະ ເພີ່ມຄຸນສົມບັດ */
+      width: 110px;       /* ຂະໜາດທີ່ຕ້ອງການ (ສາມາດປັບໄດ້) */
+      max-width: 100%;    /* ສິ່ງສຳຄັນ: ຮັບປະກັນວ່າຮູບບໍ່ໃຫຍ່ກວ່າ container ຂອງມັນ */
+      height: auto;       /* ຮັກສາອັດຕາສ່ວນຂອງຮູບ */
+      display: block;     /* ຊ່ວຍໃນການຈັດກາງດ້ວຍ margin: auto */
+      margin-left: auto;  /* ຈັດຮູບຢູ່ກາງ */
+      margin-right: auto; /* ຈັດຮູບຢູ່ກາງ */
+      margin-bottom: 20px; /* ໄລຍະຫ່າງດ້ານລຸ່ມຄືເກົ່າ */
+      background-color: #fff; /* ສີພື້ນຫຼັງຄືເກົ່າ */
+      padding: 5px;          /* padding ຄືເກົ່າ */
+      border-radius: 5px;    /* ຂອບມົນຄືເກົ່າ */
+    }
+    /* --- END ແກ້ໄຂ CSS ສໍາລັບ footer-logo --- */
+
+    .footer-about p {
+        font-size: 0.9rem;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+    .footer-links-section ul {
+        list-style: none; padding: 0; margin: 0;
+    }
+    .footer-links-section ul li {
+        margin-bottom: 12px;
+    }
+    .footer-links-section a {
+      text-decoration: none;
+      color: #bdc3c7;
+      transition: color 0.3s ease, padding-left 0.3s ease;
+      display: inline-block;
+    }
+    .footer-links-section a:hover {
+      color: #ffffff;
+      padding-left: 5px;
+    }
+    .footer-links-section a i {
+        margin-right: 8px;
+        color: var(--accent-color);
+    }
+
+    .footer-contact p {
+        margin-bottom: 15px;
+        display: flex;
+        align-items: flex-start;
+    }
+    .footer-contact i {
+      margin-right: 12px;
+      color: var(--accent-color);
+      font-size: 1.1rem;
+      margin-top: 3px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .social-icons a {
+      color: #bdc3c7;
+      font-size: 1.6rem;
+      margin-right: 18px;
+      transition: color 0.3s ease, transform 0.3s ease;
+      display: inline-block;
+    }
+
+    .social-icons a .bi-messenger {
+      color: #0078FF;
+    }
+    .social-icons a .bi-whatsapp {
+      color: #25D366;
+    }
+    .social-icons a .bi-facebook {
+      color: #0a64da;
+    }
+
+    .social-icons a:hover .bi-messenger {
+      color: #0056b3;
+      transform: scale(1.1);
+    }
+    .social-icons a:hover .bi-whatsapp {
+      color: #1DA851;
+      transform: scale(1.1);
+    }
+    .social-icons a:hover .bi-facebook {
+      color: #135ea4;
+      transform: scale(1.1);
+    }
+
+    .footer-bottom {
+        text-align: center;
+        margin-top: 50px;
+        padding-top: 25px;
+        border-top: 1px solid #495057;
+        font-size: 0.9rem;
+        color: #7f8c8d;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+        .hero-title { font-size: 2.8rem; }
+        .hero-subtitle { font-size: 1.4rem; }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2.2rem; }
+      .hero-subtitle { font-size: 1.2rem; }
+      .hero-buttons .btn { padding: 10px 25px; font-size: 0.9rem; }
+      .section-title { font-size: 2rem; }
+
+      .footer-block {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .footer-about, .footer-links-section, .footer-contact {
+          margin-bottom: 30px;
+          min-width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+      }
+      .footer-about h5::after, .footer-links-section h5::after, .footer-contact h5::after {
+          left: 50%;
+          transform: translateX(-50%);
+      }
+       .footer-contact p {
+          justify-content: center;
+       }
+       .social-icons {
+         text-align: center;
+       }
+    }
+     @media (max-width: 576px) {
+         .hero-section { height: 80vh; }
+         .hero-title { font-size: 1.8rem; }
+         .hero-subtitle { font-size: 1rem; }
+         .event-announcement { padding: 10px 15px; font-size: 1rem;}
+         .hero-buttons .btn { display: block; margin: 10px auto; width: 80%;}
+     }
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+    <div class="container">
+      <a href="index.html" class="navbar-brand fs-4"><i class="bi bi-house-fill"></i>ໜ້າຫຼັກ</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a href="ແຫຼ່ງທ່ອງທ່ຽງ.html" class="nav-link">ແຫຼ່ງທ່ອງທຽວ</a>
+          </li>
+          <li class="nav-item">
+            <a href="ປະຫວັດ.html" class="nav-link">ປະຫວັດ ແລະ ທີ່ຕັ້ງ</a>
+          </li>
+          <li class="nav-item">
+            <a href="ແຜ່ນທີ່.html" class="nav-link">ແຜນທີ່</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero-section">
+      <div class="hero-content">
+          <h1 class="hero-title animate__animated animate__fadeInDown hero-title-animated-gradient">ຍິນດີຕ້ອນຮັບສູ່ຖໍ້າປິວ</h1>
+          <p class="hero-subtitle animate__animated animate__fadeInUp">ຄົ້ນພົບຄວາມງາມທີ່ລີ້ລັບ ແລະ ປະຫວັດສາດອັນເລິກເຊິ່ງ</p>
+          <div class="event-announcement mb-4 animate__animated animate__pulse animate__infinite">
+              <i class="bi bi-calendar-heart-fill"></i> ເຊີນທ່ຽວງານບຸນຖໍ້າປິວ | 1   9-24/11/2025 | ເມືອງຄຳ, ຊຽງຂວາງ
+          </div>
+          <div class="mt-4 hero-buttons animate__animated animate__fadeInUp">
+               <a href="ສ້າງສຳຫລັບຮູບພາບ.html" class="btn btn-light btn-lg me-md-2"><i class="bi bi-images me-1"></i> ເບິ່ງພາບຖ່າຍ</a>
+              <a href="ປະຫວັດ.html" class="btn btn-outline-light btn-lg"><i class="bi bi-book-half me-1"></i> ອ່ານປະຫວັດສາດ</a>
+          </div>
+      </div>
+  </div>
+
+  <div class="container content-section">
+    <h2 class="section-title">ສິ່ງທີ່ໜ້າສົນໃຈຢູ່ຖໍ້າປິວ</h2>
+    <div class="row g-4 justify-content-center"> <div class="col-lg-4 col-md-6">
+          <div class="card h-100">
+              <img src="todo/hy.jpg" class="card-img-top" alt="ທຳມະຊາດອ້ອມຖໍ້າປິວ">
+              <div class="card-body d-flex flex-column"> <h5 class="card-title"><i class="bi bi-tree-fill me-2 text-success"></i>ທຳມະຊາດອັນງົດງາມ</h5>
+                  <p class="card-text flex-grow-1">ສຳຜັດອາກາດສົດຊື່ນ, ພູຜາປ່າໄມ້ຂຽວງາມ ແລະ ທິວທັດອັນສະຫງົບສຸກອ້ອມຮອບບໍລິເວນຖໍ້າປິວ.</p>
+                  <a href="ແຫຼ່ງທ່ອງທ່ຽງ.html" class="btn mt-auto align-self-start"><i class="bi bi-search me-1"></i> ຄົ້ນພົບເພີ່ມເຕີມ</a>
+              </div>
+          </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+          <div class="card h-100">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjCYtD377UyEB1yMGj3rtEYjNfWGa_b7XayGtqJO0mpMb-Ir5waQjm2uupBHoggdI10sOp6Wdui9m49EIp74eLOyTp9252armab-kc6BXytUh19QzSz3O_gGJrckaFrx0Z5xW3to4m_S_s/s1600/6.jpg" class="card-img-top" alt="ອະນຸສາວະລີ ຫຼື ຈຸດປະຫວັດສາດ">
+              <div class="card-body d-flex flex-column">
+                  <h5 class="card-title"><i class="bi bi-hourglass-split me-2 text-warning"></i></i>ປະຫວັດສາດທີ່ຕ້ອງຈາລຶກ</h5>
+                  <p class="card-text flex-grow-1">ຮຽນຮູ້ເລື່ອງລາວຄວາມເປັນມາ, ເຫດການສຳຄັນທີ່ເກີດຂຶ້ນ ແລະ ຄວາມໝາຍຂອງສະຖານທີ່ແຫ່ງນີ້.</p>
+                   <a href="ປະຫວັດ.html" class="btn mt-auto align-self-start"><i class="bi bi-journal-text me-1"></i> ອ່ານເລື່ອງລາວ</a>
+              </div>
+          </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+          <div class="card h-100">
+               <img src="todo/18.jpg" class="card-img-top" alt="ກິດຈະກຳທ່ອງທ່ຽວ">
+               <div class="card-body d-flex flex-column">
+                  <h5 class="card-title"><i class="bi bi-compass-fill me-2 text-info"></i>ກິດຈະກຳ ແລະ ການຜະຈົນໄພ</h5>
+                  <p class="card-text flex-grow-1">ສຳຫຼວດພາຍໃນຖໍ້າ, ຍ່າງປ່າຊົມທຳມະຊາດ, ຊົມວິວທິວທັດ ແລະ ກິດຈະກຳອື່ນໆທີ່ໜ້າຕື່ນເຕັ້ນ.</p>
+                  <a href="ສ້າງສຳຫລັບຮູບພາບ.html" class="btn mt-auto align-self-start"><i class="bi bi-geo-alt-fill me-1"></i> ຊອກຫາກິດຈະກຳ</a>
+              </div>
+          </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="container-fluid" style="margin-top: 5px;">
+                <div class="card">
+                        <div class="card-body">
+                                <div class="row">
+                                        <p>1.ສະຖານທີ່ທ່ອງທຽ່ງຖໍ້າປິວ</p>
+                                        <div class="col-md-6">
+                                                <img src="todo/oo.jpg" class="d-block w-100">
+                                        </div>
+                                        <div class="col-md-6">
+                                                <img src="todo/op.jpg" class="d-block w-100">
+                                        </div>
+                                </div>
+                        </div>
+                </div>
+  </div>
+  <div class="container-fluid">
+                <div class="card">
+                        <div class="card-body">
+                                <div class="row">
+                                        <p>ສະຖານທີ່ທ່ອງທຽ່ງຖໍ້າປິວ ສະຖານທີ່ດັ່ງກ່ວານີກະເປັນສັນຍາລັກໜື່ງທີ່ເຕັມໄປດ້ວຍຫ້ອງຮັອຍປະຫວັດສາດຂອງການຕໍ່ສູ້ສະໃຫມ່ສົາຄາມນັ້ນເອງເນາະເຊິ່ງປັບຈຸບັນສະຖານທີ່ດັ່ງກ່ວາແມ່ນມີນັກທ່ອງທ່ຽວໄປຮັບສົມໄປທ່ຽວຫຼາຍ.ສະຖານທີ່ດັ່ງກວ່ານີຕັ້ງຢູ່ເມືອງຄຳແຂວງຊຽງຂວາງນັ້ນເອງເນາະ ເຊິງຫ່າງຈາກຕົວເມືອງໂພນສະຫວັນປະມານ 56 ກິໂລແມັດ.ຫ່າງຈາກເທດສະບານເມືອງຄຳ 7 ກິໂລແມັດ ເຊິງປັບຈຸບັນນີ້ເສັ້ນທາງກໍສະດວກສະບາຍ
+                                                ເຊິ່ງບໍ່ລິເວນຖໍ້າກະຈະມີຈະສົມວິວຫຼາຍໆ ເຊິງກໍຈະມີນໍ້າອອກປາກຖໍ້າໃສ່ໆເຢັນໆນອກນັນກໍຈະຕົ້ມໄມ່ປົກເປິດປາກຖໍ້າ ຢູ່ບໍ່ລິເວນຖໍ້າອາກາດດີໆ ແລະ ກໍຈະມີພຣະອົງໃຫຍ່ ເຊິ່ງເສັ່ນທາງຂື້ນຈະມີສອງເສັ່ນທາງຂື້ນເບື່ອງຊາຍເບື່ຶອງຂວາ ຈະມີນໍ້າເຢັນໆໄຫຼ່ອອກປາກຖໍ້າລົງມາ ເຊິງທາງຂື້ນກໍຈະມີຂັນໄດ້ສະດວກສະບາຍກໍຈີມີຮູບປັບຫຼາຍໆຢາງໄວ້ສົມວິວງາງໆ ເໝາະກັບການທ່ອງທ່ຽວ ຂື້ນໄປຮອດປາກຖໍ້າກໍຈະເຫັນວິດງາມໆ ແລະ ກະຍັງເຫັນທົ່ງນາຂຽວງາມດີໆ
+                                                ຖໍ້າແຫ່ງນີ້ບໍ່ແມ່ນແຕ່ເປັນສະຖານທີ່ທ່ອງທ່ຽວທາງທຳມະຊາດເທົ່ານັ້ນ ແຕ່ຍັງແມ່ນສະຖານທີ່ຊ່ວຍໃຫ້ນັກທ່ອງທ່ຽວຮັບຮູ້ປະຫວັດສາດຂອງລາວດ້ວຍ.
+                                                ຮູບປັບເຫຼົ່ານີ້ບົດບາດເຫັນໄດ້ວ່າເປັນການລະລຶກຖຶງບົດບາດຂອງທະຫານລາວ ໃນການປົກປ້ອງຊາດ ແລະ ສະຫລະຊີວິດໃນສົງຄາມກ່ອນໜ້າ ພ້ອມດ້ວຍການອອກແບບຮູບປັບໃຫ້ດູງາມ ມີຄວາມຂັງຂອງ ແລະ ມີຂໍ້ຄວາມອະທິບາຍຄວາມໝາຍຄຽງຂ້າງໃຫ້ຜູ້ເຂົ້າຊົມຮັບຮູ້.
+                                                ບອກເລີຍຖ້າຜູ້ໄດ້ມາແລ້ວບໍ່ໄດ້ໄປຫຼີ້ນຖໍ້າປິວກະສຳກັບວ່າບໍ່ໄດ້ມາຊຽງຂວາງ.
+                                                </p>
+                                        <div class="col-md-4">
+                                                <img src="todo/16.jpg" class="d-block w-100">
+                                        </div>
+                                        <div class="col-md-4">
+                                                <img src="todo/19.jpg" class="d-block w-100">
+                                        </div>
+                                        <div class="col-md-4">
+                                                <img src="todo/17.jpg" class="d-block w-100">
+                                        </div>
+                                </div>
+                        </div>
+                </div>
+        </div>        
+                <div class="container-fluid">
+                        <div class="card">
+                                <div class="card-body">
+                                        <div class="row">
+                                                <div class="col-md-4">
+                                                        <img src="todo/6.jpg" class="d-block w-100">
+                                                </div>
+                                                <div class="col-md-4">
+                                                        <img src="todo/op.jpg" class="d-block w-100">
+                                                </div>
+                                                <div class="col-md-4">
+                                                        <img src="todo/5.jpg" class="d-block w-100">
+                                                 </div>
+                                                <p>ສະຖານທີ່ທ່ອງທ່ຽວມາຮອດກະສີເຫັນປ່າຍໃຫຍ່ໆຕິດໄວ້ເເຄ້ນທາງ ແລະ ກະສີຍີ້ນສຽ່ງນໍ້າໄຫຼແຕ່ເທິງ...ລົງມາ ເຊິງກະຈີມີປະຫວັດຫຼາຍໆຢ່າງທີ່ຖໍ້າແຮ່ງນີ້ເພື່ອໃຫ້ນັກທ່ອງທຽ່ວໄດ້ຮັບສົມຝັງຮັບຮູ້ ເຊິງເຂົ້າໄດ້ສ້າງຄັນໄດ້ໄວ້ທ່ຽວສະດວກສະບາຍເພື່ອໄປງ່າຍມາງ່າຍເສັ່ນທາງຂື້ນກໍຈະເຫັນຮູບພຣະອົງໃຫຍ່ ເຊິງຈະມີສະຖານທີ່ກ້ວາງຂວາງໄວ້ຖ່າຍຮູບ ເໝາະກັບການທອ່ງທ່ຽວ ບຸນຖໍ້າປິວ ເດືອນ11ວັນທີ24 ຂອງທຸກປີຈະມີຫຼາຍໆຄົນມາຫຼີ້ນມາທ່ຽວເຊິ່ງເມືອງຄຳຫຍັງເປັນສະຖານທີ່ຈຸດເຊື່ອມຕໍ່ເສັນທາງອັນເກົ່າເເກ່ດັ່ງເດີ່ມທີ່ນໍາໄປສູ້ແຂວງຫົວພັນທາງທິດເໜືອ, ທິດຕາເວັນອອກສູ້ຫວຽດນາມແລະທິດຕາເວັນຕົກສຽ່ວໄຕ້ໄປສູ້ພາກອື່ນໆຂອງລາວ.
+                                                    ຊຽງຄຳຫຼືເມືອງຄຳເປັນເມືອງສຳຄັນອັນດັບສອງຂອງອານາຈັກເມືອງພວນ. ເປັາເມືອງອຸເຂົາອຸປາເຊິ່ງສາມາດຕອບສະໜອງເຂົ້າໃຫ້ແກ່ປະຊາກອນຊາວຊຽງຂວາງ.
+                                                    ເມືອງຄຳຍັງເປັນສະຖ່ານທີຈຸດເຊື່ອມຕໍ່ເສັ່ນທາງອັນເກົ່າແກ່ດັ່ງນັ້ນຍັງມີເສັ່ນທາຝເຊື່ອມຕໍ່ໄປແຂວງຫົວພັນທາງທິດເໜືອ.ທິດຕາເວັນອອກສູ້ຫຽວດນາມ ແລະ ທິດຕາເວັນອອກສ່ຽງໃຕ້ໄປສູ້ພາກອື່ນໆ.ຂອງລາວອີດດ້ວຍ ຊຽງຄຳມີຄວາມໝາຍວ່າ ເມືອງທີ່ມີກຳແພງອ້ອມດ້ວຍຄຳ
+
+                                                 </p>
+                                        </div>
+                                 </div>
+                        </div> 
+                </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
+</body>
+</html>

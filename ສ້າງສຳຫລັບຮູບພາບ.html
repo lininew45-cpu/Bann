@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ຄັງຮູບພາບສະຖານທີ່ທ່ອງທ່ຽວ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa; /* ສີພື້ນຫຼັງທີ່ອ່ອນລົງ ແລະ ສະອາດຕາ */
+            font-family: 'Noto Sans Lao', sans-serif;
+            color: #212529; 
+        }
+
+        .gallery-page-container {
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        .gallery-main-title {
+            text-align: center;
+            color: #343a40;
+            margin-bottom: 3rem;
+            font-size: 2.75rem; /* ເພີ່ມຂະໜາດຫົວຂໍ້ຫຼັກ */
+            font-weight: 700;
+        }
+
+        .image-section-title {
+            font-size: 2rem; /* ຫົວຂໍ້ຂອງແຕ່ລະຊຸດຮູບ */
+            font-weight: 600;
+            color: #0056b3; /* ສີຟ້າເຂັ້ມທີ່ເບິ່ງເປັນທາງການ */
+            margin-top: 3rem; /* ໄລຍະຫ່າງເທິງຫົວຂໍ້ຊຸດ */
+            margin-bottom: 2rem; /* ໄລຍະຫ່າງລຸ່ມຫົວຂໍ້ຊຸດ */
+            text-align: center;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid #0056b3;
+            display: inline-block; /* ເພື່ອໃຫ້ເສັ້ນຂີດກ້ອງພໍດີກັບຄວາມຍາວຕົວໜັງສື */
+        }
+        
+        .title-wrapper { /* ສ້າງ wrapper ເພື່ອຈັດຫົວຂໍ້ section ຢູ່ກາງ */
+            text-align: center;
+        }
+
+        .photo-display-item {
+            margin-bottom: 2.5rem; /* ໄລຍະຫ່າງລະຫວ່າງແຕ່ລະຮູບ */
+            border-radius: 12px; /* ເພີ່ມຄວາມມົນຂອງຂອບ */
+            overflow: hidden; 
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* ເງົາທີ່ເບິ່ງນຸ້ມນວນຂຶ້ນ */
+            transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background-color: #ffffff; /* ພື້ນຂາວໃຫ້ກັບກອບຮູບ */
+        }
+
+        .photo-display-item:hover {
+            transform: translateY(-8px) scale(1.02); /* ເອັບເຟັກເມື່ອ hover ເບິ່ງມີການເຄື່ອນໄຫວຫຼາຍຂຶ້ນ */
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .photo-content { /* Class ສຳລັບຮູບພາບ */
+            width: 100%;
+            height: 350px; /* ເພີ່ມຄວາມສູງຂອງຮູບໃຫ້ເດັ່ນຂຶ້ນ */
+            object-fit: cover; 
+            display: block;
+            border-bottom: 5px solid transparent; /* ສ້າງພື້ນທີ່ໃຫ້ caption ຖ້າຕ້ອງການ */
+        }
+        
+        /* Style ສະເພາະສຳລັບຮູບສຸດທ້າຍທີ່ໂຫຼດຈາກອິນເຕີເນັດ */
+        .external-photo-content {
+            width: 100%;
+            max-height: 550px; /* ໃຫ້ພື້ນທີ່ຫຼາຍຂຶ້ນສຳລັບຮູບທີ່ອາດຈະສູງ */
+            object-fit: contain; /* 'contain' ເພື່ອໃຫ້ເຫັນຮູບເຕັມໂດຍບໍ່ຕັດ */
+            display: block;
+            background-color: #f1f3f5; /* ສີພື້ນອ່ອນໆຖ້າຮູບບໍ່ເຕັມຂອບ */
+            height: auto; /* ປັບຄວາມສູງອັດຕະໂນມັດ */
+            min-height: 200px; /* ກຳນົດຄວາມສູງຕ່ຳສຸດ */
+        }
+
+        /* ສາມາດເພີ່ມ style ສຳລັບ caption ໄດ້ຖ້າຕ້ອງການ */
+        /*
+        .photo-caption {
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            color: #555;
+            background-color: #fff;
+        }
+        */
+
+    </style>
+</head>
+<body>
+
+    <div class="container gallery-page-container">
+        <h1 class="gallery-main-title">ຮູບພາບສະຖານທີ່ທ່ອງທ່ຽວ</h1>
+
+        <div class="title-wrapper">
+            <h2 class="image-section-title">1. ສະຖານທີ່ທ່ອງທ່ຽວຖໍ້າປິວ</h2>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-8">
+                <div class="photo-display-item">
+                    <a href="todo/op.jpg" data-lightbox="tham-piu" data-title="ຮູບຖໍ້າປິວ 1">
+                        <img src="todo/op.jpg" class="photo-content" alt="ຮູບຖໍ້າປິວ 1">
+                    </a>
+                </div>
+                <div class="photo-display-item">
+                    <a href="todo/7.jpg" data-lightbox="tham-piu" data-title="ຮູບຖໍ້າປິວ 2">
+                        <img src="todo/7.jpg" class="photo-content" alt="ຮູບຖໍ້າປິວ 2">
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="title-wrapper">
+            <h2 class="image-section-title">ຊຸດຮູບພາບທີ2</h2>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-8">
+                <div class="photo-display-item">
+                     <a href="todo/3o.jpg" data-lightbox="set2" data-title="ຮູບພາບ 16">
+                        <img src="todo/3o.jpg" class="photo-content" alt="ຮູບພາບ 16">
+                    </a>
+                </div>
+                <div class="photo-display-item">
+                    <a href="todo/19.jpg" data-lightbox="set2" data-title="ຮູບພາບ 19">
+                        <img src="todo/19.jpg" class="photo-content" alt="ຮູບພາບ 19">
+                    </a>
+                </div>
+                <div class="photo-display-item">
+                    <a href="todo/17.jpg" data-lightbox="set2" data-title="ຮູບພາບ 17">
+                        <img src="todo/17.jpg" class="photo-content" alt="ຮູບພາບ 17">
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="title-wrapper">
+                <h2 class="image-section-title">ຊຸດຮູບພາບ3</h2>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-8">
+                <div class="photo-display-item">
+                    <a href="todo/6.jpg" data-lightbox="set3" data-title="ຮູບພາບ 6">
+                        <img src="todo/6.jpg" class="photo-content" alt="ຮູບພາບ 6">
+                    </a>
+                </div>
+                <div class="photo-display-item">
+                    <a href="todo/5.jpg" data-lightbox="set3" data-title="ຮູບພາບ op (ຊຸດທີສາມ)">
+                        <img src="todo/5.jpg" class="photo-content" alt="ຮູບພາບ op (ຊຸດທີສາມ)">
+                    </a>
+                </div>
+                <div class="photo-display-item">
+                    <a href="todo/j1.jpg" data-lightbox="set3" data-title="ຮູບພາບ 5">
+                        <img src="todo/j1.jpg" class="photo-content" alt="ຮູບພາບ 5">
+                    </a>
+                </div>
+                
+                <div class="photo-display-item mt-4">
+                    <a href="todo/wi.jpg" data-lightbox="set3-external" data-title="ຮູບພາບເຕັມຄວາມກວ້າງຈາກອິນເຕີເນັດ (wi)">
+                        <img src="todo/wi.jpg" class="external-photo-content" alt="ຮູບພາບເຕັມຄວາມກວ້າງຈາກອິນເຕີເນັດ">
+                    </a>
+                </div>
+                <div class="photo-display-item mt-4">
+                    <a href="todo/oo.jpg" data-lightbox="set3-external" data-title="ຮູບພາບເຕັມຄວາມກວ້າງຈາກອິນເຕີເນັດ (oo)">
+                        <img src="todo/oo.jpg" class="external-photo-content" alt="ຮູບພາບເຕັມຄວາມກວ້າງຈາກອິນເຕີເນັດ">
+                    </a>
+                </div>
+                <div class="photo-display-item mt-4">
+                    <a href="todo/4m.jpg" data-lightbox="set3-external" data-title="ຮູບພາບເຕັມຄວາມກວ້າງຈາກອິນເຕີເນັດ (4m)">
+                        <img src="todo/4m.jpg" class="external-photo-content" alt="ຮູບພາບເຕັມຄວາມກວ້າງຈາກອິນເຕີເນັດ">
+                    </a>
+                </div>
+                <div class="photo-display-item mt-4">
+                    <a href="todo/8l.jpg" data-lightbox="set3-external" data-title="ຮູບພາບເຕັມຄວາມກວ້າງຈາກອິນເຕີເນັດ (4m)">
+                        <img src="todo/8l.jpg" class="external-photo-content" alt="ຮູບພາບເຕັມຄວາມກວ້າງຈາກອິນເຕີເນັດ">
+                    </a>
+                </div>
+                <div class="photo-display-item mt-4">
+                    <a href="todo/7l.jpg" data-lightbox="set3-external" data-title="ຮູບພາບເຕັມຄວາມກວ້າງຈາກອິນເຕີເນັດ (4m)">
+                        <img src="todo/7l.jpg" class="external-photo-content" alt="ຮູບພາບເຕັມຄວາມກວ້າງຈາກອິນເຕີເນັດ">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script> 
+</body>
+</html>
